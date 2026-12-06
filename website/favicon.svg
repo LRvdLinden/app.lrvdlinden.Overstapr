@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#10152A"/>
+  <g fill="none" stroke-width="6" stroke-linecap="round">
+    <path d="M13.6 23.5 A19 19 0 0 1 46.6 19.4" stroke="#C8F55A"/>
+    <path d="M50.4 40.5 A19 19 0 0 1 17.4 44.6" stroke="#FF7A8A"/>
+  </g>
+  <path d="M51.5 14.5 L52.5 26.5 L41 23 Z" fill="#C8F55A"/>
+  <path d="M12.5 49.5 L11.5 37.5 L23 41 Z" fill="#FF7A8A"/>
+  <text x="32" y="40" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="23" fill="#FFFFFF">€</text>
+</svg>

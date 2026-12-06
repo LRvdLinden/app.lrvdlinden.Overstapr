@@ -1,0 +1,15 @@
+{
+  "name": "Overstapr",
+  "short_name": "Overstapr",
+  "description": "Al je vaste lasten op één plek: vergelijk energie, internet, zorg en mobiel.",
+  "lang": "nl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#0A0E1A",
+  "background_color": "#0A0E1A",
+  "icons": [
+    { "src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
