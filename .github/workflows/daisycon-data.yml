@@ -1,0 +1,64 @@
+name: Daisycon-data verversen
+
+on:
+  schedule:
+    - cron: '17 4 * * *'   # elke dag rond 05:17 Nederlandse tijd
+  workflow_dispatch:
+    inputs:
+      request_energy_access:
+        description: 'Eenmalig toegang aanvragen tot de Daisycon-dienst energy_rates'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daisycon-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Data ophalen bij Daisycon
+        env:
+          DAISYCON_CLIENT_ID: ${{ secrets.DAISYCON_CLIENT_ID }}
+          DAISYCON_CLIENT_SECRET: ${{ secrets.DAISYCON_CLIENT_SECRET }}
+          DAISYCON_REFRESH_TOKEN: ${{ secrets.DAISYCON_REFRESH_TOKEN }}
+          DAISYCON_MEDIA_ID: ${{ secrets.DAISYCON_MEDIA_ID }}
+          DAISYCON_ENERGY_RATES_PATH: ${{ vars.DAISYCON_ENERGY_RATES_PATH }}
+          REQUEST_ENERGY_ACCESS: ${{ inputs.request_energy_access }}
+        run: node scripts/daisycon/fetch.mjs
+
+      - name: Nieuw refresh-token opslaan
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          if [ -f "$RUNNER_TEMP/new_refresh_token" ]; then
+            if [ -z "$GH_TOKEN" ]; then
+              echo "::warning::Daisycon gaf een nieuw refresh-token, maar GH_PAT ontbreekt. Voeg GH_PAT toe (fine-grained token met Secrets: read & write op deze repo)."
+            else
+              gh secret set DAISYCON_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY" < "$RUNNER_TEMP/new_refresh_token"
+              echo "Refresh-token bijgewerkt."
+            fi
+            rm -f "$RUNNER_TEMP/new_refresh_token"
+          fi
+
+      - name: Data committen
+        run: |
+          git config user.name "overstapr-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "Geen wijzigingen."
+          else
+            git commit -m "Data: Daisycon-update $(date -u +%Y-%m-%d)"
+            git push
+          fi

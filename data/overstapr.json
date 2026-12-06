@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-06T07:54:00.311Z",
+  "source": "Daisycon",
+  "providers": [],
+  "energy": {
+    "status": "pending",
+    "updatedAt": null,
+    "offers": []
+  },
+  "comparators": {
+    "internet": "",
+    "mobiel": "",
+    "zorg": "",
+    "energie": ""
+  }
+}
